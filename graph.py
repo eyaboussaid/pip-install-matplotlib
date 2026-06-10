@@ -1,13 +1,21 @@
-import pandas as pd
+from sklearn.linear_model import LinearRegression
+import numpy as np
 import matplotlib.pyplot as plt
-data = {
-    "Name": ["Aya", "Sara", "Ali", "Youssef"],
-    "Score": [95, 88, 91, 76]
-}
-df = pd.DataFrame(data)
-print(df)
-plt.bar(range(len(df)), df["Score"])
-plt.xticks(range(len(df)), df["Name"])
-plt.title("Students Scores")
+# Study hours
+x = np.array([1, 2, 3, 4, 5]).reshape(-1, 1)
+# Scores
+y = np.array([20, 40, 60, 80, 100])
+# Create model
+model = LinearRegression()
+# Train model
+model.fit(x, y)
+# Prediction
+prediction = model.predict([[6]])
+print("Predicted score:", prediction)
+# Graph
+plt.scatter(x, y)
+plt.plot(x, model.predict(x))
+plt.xlabel("Study Hours")
 plt.ylabel("Scores")
+plt.title("Study Hours vs Scores")
 plt.show()
